@@ -47,6 +47,17 @@ ul{margin:0}
 .copy{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:3px 9px;margin-left:6px;cursor:pointer}
 .sec-title{margin:54px 0 18px;font-size:clamp(25px,4vw,32px);letter-spacing:-.035em}
 .featured .sec-title{margin-top:0}
+.ai-feature{display:grid;gap:16px;margin-bottom:18px;padding:clamp(18px,4vw,30px);border:1px solid #365682;border-radius:16px;background:linear-gradient(125deg,#111d35,#243e65);color:#e2ecff}
+.ai-feature h3{margin-top:4px;color:#fff;font-size:clamp(26px,4vw,38px);letter-spacing:-.035em}
+.ai-feature-label{color:#b4d1ff;font-size:14px;font-weight:700}
+.ai-feature p{margin-top:8px;max-width:64ch}
+.ai-feature-tools{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.ai-feature-tools li{padding:4px 10px;border:1px solid #6582aa;border-radius:6px;font-size:14px}
+.ai-feature-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
+.ai-feature-actions a{color:#e2ecff;font-weight:700}
+.ai-feature-actions .ai-demo{padding:6px 12px;border-radius:7px;background:#dceaff;color:#132849;text-decoration:none}
+.ai-feature-actions a:hover{text-decoration:underline}
+.ai-feature a:focus-visible{outline-color:#fff}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;background:var(--surface);color:var(--body);text-decoration:none}
 .card:hover{border-color:var(--accent)}
@@ -189,6 +200,23 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 <section class="featured" id="featured" aria-labelledby="featured-title">
   <h2 class="sec-title" id="featured-title">대표 프로젝트</h2>
+  <article class="ai-feature" aria-labelledby="playworld-feature-title">
+    <div>
+      <span class="ai-feature-label">미니게이트 · AI 활용 프로젝트</span>
+      <h3 id="playworld-feature-title">플레이월드</h3>
+      <p class="ai-feature-label">1인 제작 · 샘플 제작 2일</p>
+      <p>AI로 배경과 캐릭터를 디자인하고, 캐릭터를 3D 모델로 제작해 Unity에 적용했습니다. Mixamo 애니메이션을 연결하고 브라우저에서 실행할 수 있도록 WebGL로 빌드했습니다.</p>
+    </div>
+    <ul class="ai-feature-tools" aria-label="AI 도구와 활용 단계">
+      <li>Codex · 배경 및 캐릭터 디자인</li>
+      <li>Claude Code + Blender · 3D 모델링</li>
+      <li>Claude Code · Unity 코딩 및 WebGL 빌드</li>
+    </ul>
+    <div class="ai-feature-actions">
+      <a class="ai-demo" href="https://koominchul.github.io/webgl_test/build_playworldWeb/" target="_blank" rel="noopener" aria-label="플레이월드 WebGL 데모 실행 (새 탭)">WebGL 데모 실행 <span aria-hidden="true">↗</span></a>
+      <a href="#p-playworld">플레이월드 제작 과정</a>
+    </div>
+  </article>
   <div class="cards">
     <a class="card" href="#p-witti">
       <span class="category">교육 AR · 클라이언트 리드</span>
@@ -270,7 +298,7 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-si
     <div class="pf">
       <h5>시연 · 참고 자료</h5>
       <div id="webgl-demos">
-        <h6 class="demo-heading">WebGL 데모 7개</h6>
+        <h6 class="demo-heading">미니게이트 WebGL 데모</h6>
         <p class="demo-guide">AR 자료는 인쇄하거나 다른 기기에 띄운 뒤, 데모에서 카메라 권한을 허용하고 자료를 비춰 보세요.</p>
         <ul class="demo-list">
           <li><a class="demo-link" href="https://koominchul.github.io/webgl_test/build_tripkoreaWeb/" target="_blank" rel="noopener" aria-label="지역여행 WebGL 실행 (새 탭)">
@@ -298,6 +326,10 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-si
             워크북 <span aria-hidden="true">↗</span>
           </a>
           <a class="demo-target" href="assets/ar-targets/workbook/workbook.png" target="_blank" rel="noopener">워크북 AR 테스트 이미지 (PNG)</a></li>
+          <li><a class="demo-link" href="https://koominchul.github.io/webgl_test/build_playworldWeb/" target="_blank" rel="noopener" aria-label="플레이월드 WebGL 실행 (새 탭)">
+            플레이월드 <span aria-hidden="true">↗</span>
+          </a>
+          <a class="demo-target" href="#p-playworld">플레이월드 제작 과정</a></li>
         </ul>
       </div>
       <h6 class="demo-heading">시연 영상</h6>
@@ -320,6 +352,27 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-si
       <dd class="tech"><span>Unity</span><span>C#</span><span>Vuforia</span><span>UGUI</span><span>Timeline</span><span>Unity Localization</span><span>UnityWebRequest</span><span>UaaL</span><span>WebGL</span><span>Jenkins</span><span>MeshBaker</span><span>Lightmap</span><span>Git</span><span>Windows</span><span>VS Code</span><span>Claude Code</span></dd>
       </dl>
     </details>
+  </section>
+  <section class="proj" id="p-playworld">
+    <div class="proj-head">
+      <h4>플레이월드 · AI 활용 제작</h4>
+      <div class="proj-meta">1인 제작 · 샘플 제작 2일</div>
+      <p>배경과 캐릭터 디자인을 생성하고, 캐릭터 모델링과 애니메이션을 거쳐 Unity에서 조립한 뒤 WebGL로 빌드했습니다.</p>
+    </div>
+    <dl class="spec">
+      <dt>제작 과정</dt>
+      <dd class="feat">
+        <div><span class="k">디자인</span><span>Codex로 배경과 캐릭터 디자인을 생성했습니다.</span></div>
+        <div><span class="k">모델링</span><span>Claude Code의 Blender 스킬을 활용해 캐릭터 3D 모델을 제작하고 Unity에 적용했습니다.</span></div>
+        <div><span class="k">애니메이션</span><span>Mixamo에서 가져온 애니메이션을 제작한 캐릭터 모델에 적용했습니다.</span></div>
+        <div><span class="k">개발 · 빌드</span><span>Claude Code를 활용해 Unity 프로젝트 코드를 작성하고 브라우저에서 실행할 수 있도록 WebGL 빌드를 제작했습니다.</span></div>
+      </dd>
+    </dl>
+    <div class="pf">
+      <a class="demo-link" href="https://koominchul.github.io/webgl_test/build_playworldWeb/" target="_blank" rel="noopener" aria-label="플레이월드 WebGL 실행 (새 탭)">
+        플레이월드 WebGL 실행 <span aria-hidden="true">↗</span>
+      </a>
+    </div>
   </section>
 </article>
 
