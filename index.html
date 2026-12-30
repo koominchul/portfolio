@@ -132,6 +132,12 @@ figure.v{margin:0;display:grid;gap:8px;min-width:0}
 .player img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .player video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--shot)}
 figure.v.local{max-width:640px}
+#p-slime{margin-bottom:18px}
+.slime-demo{display:grid;grid-template-columns:1fr min(36%,270px);align-items:center;gap:24px;padding:22px}
+.slime-demo .player{aspect-ratio:9/16}
+.slime-demo dl{margin:0;display:grid;gap:6px}
+.slime-demo dt{font-weight:600;color:var(--accent)}
+.slime-demo dd{margin:0 0 12px;color:var(--body)}
 .player .ph{position:absolute;inset:0;background:
   repeating-linear-gradient(0deg,transparent 0 23px,rgba(255,255,255,.045) 23px 24px),
   repeating-linear-gradient(90deg,transparent 0 23px,rgba(255,255,255,.045) 23px 24px)}
@@ -162,6 +168,8 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-si
   .masthead,.section-nav{gap:8px 14px}
   .project-more > summary{padding-inline:16px}
   .links{grid-template-columns:1fr}
+  .slime-demo{grid-template-columns:1fr;padding:16px;gap:12px}
+  .slime-demo figure{width:100%;max-width:300px;justify-self:center}
   dl.spec{grid-template-columns:1fr}
   dl.spec dt{padding-block:10px 4px;background:transparent;border-top:1px solid var(--line)}
   dl.spec dd{border-top:0;padding-top:0}
@@ -200,6 +208,27 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 <section class="featured" id="featured" aria-labelledby="featured-title">
   <h2 class="sec-title" id="featured-title">대표 프로젝트</h2>
+<article class="proj" id="p-slime">
+  <div class="proj-head">
+    <span class="category">개인 프로젝트 · 1인 개발 · Android / iOS 출시 목표</span>
+    <h3>슬라임 대모험</h3>
+    <p>작은 슬라임이 몬스터를 사냥하고 새로운 모습으로 진화하는 모바일 방치형 RPG입니다. Google Play와 Apple App Store 정식 출시를 목표로 혼자 개발하고 있습니다.</p>
+  </div>
+  <div class="slime-demo">
+    <dl>
+      <dt>전투와 성장</dt>
+      <dd>슬라임이 자동으로 적을 추적해 스킬을 사용합니다. 스테이지마다 몬스터를 처치하고, 보스전에서는 제한 시간 안에 보스를 쓰러뜨려야 합니다.</dd>
+      <dt>슬라임 진화</dt>
+      <dd>진화하면 외형과 능력치가 함께 바뀝니다. 영상에서는 파란 슬라임이 고블린 슬라임으로 진화하면서 공격력과 체력이 각각 60% 증가합니다.</dd>
+      <dt>개발 환경과 역할</dt>
+      <dd>Unity로 모바일 클라이언트를 구현하고, 게임 서버는 뒤끝을 사용합니다. 코드 작성에는 Claude Code를 주로 활용하고, 게임 디자인 시안은 Codex로 생성합니다.</dd>
+    </dl>
+    <figure class="v">
+      <div class="player"><video src="assets/slimegrandadventure_portfolio.mp4" controls playsinline preload="metadata" aria-label="슬라임 대모험 개발 중 플레이 영상"></video></div>
+      <figcaption><b>개발 중 플레이 영상</b> · 1분 4초</figcaption>
+    </figure>
+  </div>
+</article>
   <article class="ai-feature" aria-labelledby="playworld-feature-title">
     <div>
       <span class="ai-feature-label">미니게이트 · AI 활용 프로젝트</span>
